@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import path from "path";
 
 import authRoutes from "./modules/auth/auth.routes.js";
 import userRoutes from "./modules/users/user.routes.js";
@@ -36,6 +37,8 @@ app.use(
     extended: true,
   })
 );
+
+app.use("/uploads", express.static(path.resolve("uploads")));
 
 app.use((req, res, next) => {
   console.log(`[${req.method}] ${req.originalUrl}`);
